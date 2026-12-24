@@ -1,0 +1,19 @@
+{
+ "name": "실손·자동차보험 인상 방어 체커",
+ "short_name": "보험료 방어",
+ "description": "실손보험 2027년 인상률·비급여 할인·할증·5세대 전환 손익분기와 자동차보험 누락 할인 특약을 공개 기준 범위로 점검합니다. 모든 계산은 기기 안에서만, 로그인 없음.",
+ "lang": "ko",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EEF1F7",
+ "theme_color": "#1F4E8C",
+ "categories": ["finance", "lifestyle", "utilities"],
+ "icons": [
+  { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+  { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
