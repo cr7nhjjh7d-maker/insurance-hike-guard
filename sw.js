@@ -1,6 +1,6 @@
 /* Service Worker — 실손·자동차보험 인상 방어 체커 (같은 출처 정적 파일만 캐시, 외부 요청 없음) */
 'use strict';
-var VERSION = 'ihg-pwa-20261224a';
+var VERSION = 'ihg-pwa-20261226a';
 var PRECACHE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './og-image.png'];
 
 self.addEventListener('install', function (e) {
