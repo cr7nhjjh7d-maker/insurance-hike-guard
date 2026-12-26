@@ -246,6 +246,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, label:focus-within {
 .prev-diff { margin: 0 0 5px; font-size: 13.2px; font-weight: 800; color: var(--ink); line-height: 1.45; }
 .ht-note { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .est-warn { margin: 8px 0; padding: 8px 10px; background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 10px; color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+/* 기준일 경과 경고 배지: amber(30~59일) · red(60일 이상) — 글자색은 항상 --ink (대비 4.5:1 이상) */
+.asof-badge { margin: 8px 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--warn); border-left-width: 5px; background: var(--warn-soft); color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.asof-badge.is-warn { border-color: var(--warn); background: var(--warn-soft); }
+.asof-badge.is-danger { border-color: var(--bad); background: var(--bad-soft); }
+/* 결과 화면 상단 공식 기관 직행 버튼 */
+.official-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+.official-title { flex: 1 1 100%; font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+.official-link { flex: 1 1 210px; min-height: 46px; padding: 8px 10px; font-size: 13px; text-align: left; justify-content: flex-start; gap: 6px; }
 .pill { display: inline-block; font-size: 11.5px; font-weight: 800; border-radius: 99px; padding: 4px 9px; line-height: 1.3; border: 1px solid transparent; }
 .pill.good { color: var(--good); background: var(--good-soft); }
 .pill.warn { color: var(--warn); background: var(--warn-soft); }
@@ -961,6 +969,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           </div>
         </div>
         <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
+        <p class="asof-badge" data-asof-badge hidden role="note"></p>
         <div class="prev-badges">
           <span class="pill info" id="prevGen"></span>
           <span class="pill muted" id="prevBaseInfo"></span>
@@ -1096,6 +1105,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <h2 class="h2" data-i18n="res.h1"></h2>
         </div>
         <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
+        <p class="asof-badge" data-asof-badge hidden role="note"></p>
+        <div class="official-row" role="group" data-i18n-aria="res.officialAria">
+          <span class="official-title" data-i18n="res.officialTitle"></span>
+          <a class="btn ghost official-link" href="https://fine.fss.or.kr/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov1"></span><span aria-hidden="true">↗</span></a>
+          <a class="btn ghost official-link" href="https://www.klia.or.kr/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov2"></span><span aria-hidden="true">↗</span></a>
+        </div>
 
         <section class="sumcard" id="summaryCard">
           <h3 class="h3" data-i18n="res.itemsTitle"></h3>
@@ -1173,6 +1188,12 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           </div>
         </div>
         <p class="est-warn" role="note" data-i18n="res.estWarn"></p>
+        <p class="asof-badge" data-asof-badge hidden role="note"></p>
+        <div class="official-row" role="group" data-i18n-aria="res.officialAria">
+          <span class="official-title" data-i18n="res.officialTitle"></span>
+          <a class="btn ghost official-link" href="https://fine.fss.or.kr/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov1"></span><span aria-hidden="true">↗</span></a>
+          <a class="btn ghost official-link" href="https://www.klia.or.kr/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🏛️</span><span data-i18n="res.gov2"></span><span aria-hidden="true">↗</span></a>
+        </div>
         <div class="prev-badges">
           <span class="pill muted" id="aPrevBase"></span>
         </div>
@@ -1543,6 +1564,12 @@ I18N.ko = {
   "res": {
     "kicker": "2027년 갱신 기준",
     "estWarn": "⚠️ 참고용 추정입니다. 실제 금액·자격과 다를 수 있으니 신청·계약 전 공식 기관에서 꼭 최종 확인하세요.",
+    "asOfWarn": "⏳ 기준일로부터 {n}일 경과 — 최신 기준 확인 권장",
+    "asOfDanger": "⚠️ 기준일로부터 {n}일 경과 — 규정 변동 가능성 높음, 공식 사이트에서 꼭 확인하세요",
+    "officialTitle": "공식 기관에서 바로 확인",
+    "officialAria": "공식 기관 링크",
+    "gov1": "금융감독원 파인 — 내 보험 찾기",
+    "gov2": "생명보험협회 — 실손 상품 공시",
     "h1": "실손 진단 결과",
     "itemsTitle": "한눈에 보는 숫자",
     "rowNext": "2027년 예상 월 보험료",
@@ -2114,6 +2141,12 @@ I18N.en = {
   "res": {
     "kicker": "At the 2027 renewal",
     "estWarn": "⚠️ Estimate only. Actual amounts and eligibility may differ — always verify with the official agency first.",
+    "asOfWarn": "⏳ {n} days since the reference date — we recommend checking the latest figures",
+    "asOfDanger": "⚠️ {n} days since the reference date — rules may have changed; please confirm on the official site",
+    "officialTitle": "Check directly with the official agency",
+    "officialAria": "Official agency links",
+    "gov1": "FSS Fine — find my insurance",
+    "gov2": "KLIA — health insurance product disclosures",
     "h1": "Your health insurance result",
     "itemsTitle": "Key numbers",
     "rowNext": "Est. monthly premium 2027",
@@ -2685,6 +2718,12 @@ I18N.ja = {
   "res": {
     "kicker": "2027年更新基準",
     "estWarn": "⚠️ 参考用の試算です。実際の金額と異なるため、申請・契約前に公式機関でご確認ください。",
+    "asOfWarn": "⏳ 基準日から{n}日経過 — 最新の基準をご確認ください",
+    "asOfDanger": "⚠️ 基準日から{n}日経過 — 規定変更の可能性が高いため、公式サイトで必ずご確認ください",
+    "officialTitle": "公式機関ですぐ確認",
+    "officialAria": "公式機関リンク",
+    "gov1": "金融監督院ファイン — 加入保険の照会",
+    "gov2": "生命保険協会 — 実損商品の公示",
     "h1": "医療保険の診断結果",
     "itemsTitle": "ひと目でわかる数字",
     "rowNext": "2027年予想月保険料",
@@ -3256,6 +3295,12 @@ I18N.zh = {
   "res": {
     "kicker": "2027年续保基准",
     "estWarn": "⚠️ 仅供参考估算。实际金额与资格可能不同，申请或签约前请务必向官方机构最终核实。",
+    "asOfWarn": "⏳ 距基准日已过 {n} 天 — 建议确认最新标准",
+    "asOfDanger": "⚠️ 距基准日已过 {n} 天 — 规定可能已变动，请务必在官方网站确认",
+    "officialTitle": "前往官方机构直接确认",
+    "officialAria": "官方机构链接",
+    "gov1": "金融监督院 Fine — 查询我的保单",
+    "gov2": "寿险协会 — 实损商品公示",
     "h1": "医疗险诊断结果",
     "itemsTitle": "关键数字一览",
     "rowNext": "2027年预计月保费",
@@ -4299,6 +4344,19 @@ var INS_ENGINE = (function () {
     return out.slice(0, 8);
   }
 
+  /* 기준일(asOf, YYYY-MM-DD) 경과 일수와 경고 단계
+     · 30일 미만 none · 30~59일 warn · 60일 이상 danger
+     · nowMs 를 주면 그 시각으로 계산한다(단위 테스트에서 날짜를 고정할 때 사용). */
+  function asOfAge(asOf, nowMs) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(asOf == null ? '' : asOf));
+    if (!m) return { days: null, level: 'none' };
+    var t0 = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    var now = (typeof nowMs === 'number' && isFinite(nowMs)) ? new Date(nowMs) : new Date();
+    var t1 = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((t1 - t0) / 86400000);
+    return { days: days, level: days >= 60 ? 'danger' : (days >= 30 ? 'warn' : 'none') };
+  }
+
   return {
     normalize: normalize,
     tierOf: tierOf,
@@ -4308,6 +4366,7 @@ var INS_ENGINE = (function () {
     mileageBand: mileageBand,
     ubiRange: ubiRange,
     childRange: childRange,
+    asOfAge: asOfAge,
     _clamp: clamp,
     _r1: r1
   };
@@ -4591,6 +4650,22 @@ var INS_ENGINE = (function () {
     renderChecklist();
     renderAutoChk();
     renderGuide();
+    renderAsOfBadges();
+  }
+
+  /* ── 기준일 경과 배지: 30~59일 주의(amber) · 60일 이상 경고(red) · 30일 미만 숨김 ── */
+  function renderAsOfBadges() {
+    var nodes = D.querySelectorAll('[data-asof-badge]');
+    if (!nodes.length) return;
+    var a = E.asOfAge(DATA.ASOF, Date.now());
+    var show = a.days !== null && a.level !== 'none';
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      if (!show) { n.hidden = true; n.textContent = ''; n.className = 'asof-badge'; continue; }
+      n.hidden = false;
+      n.className = 'asof-badge ' + (a.level === 'danger' ? 'is-danger' : 'is-warn');
+      n.textContent = T(a.level === 'danger' ? 'res.asOfDanger' : 'res.asOfWarn', { n: a.days });
+    }
   }
 
   function setLang(lang) {
@@ -4725,6 +4800,7 @@ var INS_ENGINE = (function () {
     if (full === false) renderAutoChk();
   }
   function renderAll() {
+    renderAsOfBadges();
     renderPreview();
     renderResult();
     renderAuto();
